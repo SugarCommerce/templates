@@ -422,14 +422,14 @@ final class Loader {
 	}
 
 	/**
-	 * A value as JSON that is safe inside a `<script>` block or a quoted attribute.
+	 * A value as JSON that is safe inside a `<script>` block.
 	 *
 	 * For a template handing data to its script. esc_html() and esc_attr()
 	 * make a value safe as text and as an attribute in quotes, and nowhere
 	 * else: in a script a backslash ends a string early. This escapes `<`,
-	 * `>`, `&` and both quotes, so a value holding `</script>` cannot close
-	 * the block, and `data-config="<?php echo Loader::json( $config ); ?>"`
-	 * needs nothing more.
+	 * `>`, `&` and both quotes inside strings, so a value holding
+	 * `</script>` cannot close the block. The quotes around keys and
+	 * strings stay `"`: for a `data-` attribute use attribute_json().
 	 *
 	 * @param mixed $value Anything wp_json_encode() takes.
 	 *
@@ -446,6 +446,23 @@ final class Loader {
 		}
 
 		return $json;
+	}
+
+	/**
+	 * A value as JSON for a double-quoted attribute:
+	 * `data-config="<?php echo Loader::attribute_json( $config ); ?>"`.
+	 *
+	 * json() keeps the `"` around keys and strings, which would end the
+	 * attribute; this escapes them as `&quot;`, and the browser hands the
+	 * script the JSON back as it was (`JSON.parse( el.dataset.config )`).
+	 *
+	 * @param mixed $value Anything wp_json_encode() takes.
+	 *
+	 * @return string
+	 * @since 1.0.0
+	 */
+	public static function attribute_json( mixed $value ): string {
+		return esc_attr( self::json( $value ) );
 	}
 
 	/**

@@ -125,8 +125,9 @@ is printing, so:
 - **In `<script>`**, use `Loader::json( $value )`. It escapes `<`, `>`, `&` and
   both quotes, so a value holding `</script>` cannot close the block, and a
   quote cannot end a string early.
-- **In a data attribute**, the same: `data-config="<?php echo Loader::json( $config ); ?>"`
-  is safe as it stands.
+- **In a data attribute**, use `Loader::attribute_json( $value )`:
+  `data-config="<?php echo Loader::attribute_json( $config ); ?>"`. Plain
+  `json()` keeps the `"` around keys, which would end the attribute.
 - **In `href` or `src`**, use `esc_url()`. `javascript:alert(1)` has nothing in
   it for `esc_attr()` to escape.
 - **In `style`**, validate: a colour is `#rrggbb` or it is not used.

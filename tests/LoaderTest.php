@@ -265,7 +265,7 @@ final class LoaderTest extends TemplatesTestCase {
 	/**
 	 * JSON a template can print into a script block or a quoted attribute.
 	 */
-	public function test_json_is_safe_in_a_script_and_an_attribute(): void {
+	public function test_json_is_safe_in_a_script(): void {
 		$json = Loader::json(
 			[
 				'name' => '</script><script>alert(1)</script>',
@@ -289,6 +289,20 @@ final class LoaderTest extends TemplatesTestCase {
 		// A value with no JSON form is null, and a notice.
 		$this->assertSame( 'null', Loader::json( INF ) );
 		$this->assertSame( [ Loader::class . '::json' ], $this->wrong() );
+	}
+
+	/**
+	 * attribute_json() stays inside a double-quoted attribute, and the
+	 * browser's decoding gives the JSON back.
+	 *
+	 * @return void
+	 */
+	public function test_attribute_json_stays_inside_its_quotes(): void {
+		$value = [ 'q' => 'say "hi" & <go>' ];
+		$attr  = Loader::attribute_json( $value );
+
+		$this->assertStringNotContainsString( '"', $attr, 'No quote to end the attribute.' );
+		$this->assertSame( $value, json_decode( html_entity_decode( $attr, ENT_QUOTES ), true ) );
 	}
 
 	/**
