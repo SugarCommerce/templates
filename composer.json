@@ -1,6 +1,6 @@
 {
   "name": "sugarcommerce/templates",
-  "description": "Plugin templates a theme can override, the way WooCommerce does it, with a Site Health report of outdated theme copies.",
+  "description": "Plugin templates a WordPress theme can override.",
   "type": "library",
   "license": "GPL-2.0-or-later",
   "homepage": "https://github.com/sugarcommerce/templates",
