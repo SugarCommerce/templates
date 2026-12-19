@@ -3,7 +3,7 @@
   "description": "Plugin templates a WordPress theme can override.",
   "type": "library",
   "license": "GPL-2.0-or-later",
-  "homepage": "https://github.com/sugarcommerce/templates",
+  "homepage": "https://github.com/SugarCommerce/templates",
   "authors": [
     {
       "name": "David Sherlock",
@@ -29,8 +29,8 @@
   "minimum-stability": "dev",
   "prefer-stable": true,
   "support": {
-    "issues": "https://github.com/sugarcommerce/templates/issues",
-    "source": "https://github.com/sugarcommerce/templates"
+    "issues": "https://github.com/SugarCommerce/templates/issues",
+    "source": "https://github.com/SugarCommerce/templates"
   },
   "keywords": [
     "wordpress",
